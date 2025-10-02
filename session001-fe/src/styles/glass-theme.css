@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern Glass Theme Styles */
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 border-theme200 dark:border-theme700 shadow-2xl;
+  }
+}
+.glass-input {
+  @apply bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm border-theme200 dark:border-theme700 text-theme900 dark:text-white placeholder-theme500 focus:outline-none focus:ring-2 focus:ring-theme500 focus:border-transparent transition-all duration-200;
+}
+
+.glass-button {
+  @apply backdrop-blur-sm bg-gradient-to-r from-theme600 to-theme700 hover:from-theme700 hover:to-theme800 text-white shadow-lg transition-all duration-200 transform hover:scale-105;
+}
+
+.glass-secondary-button {
+  @apply backdrop-blur-sm bg-white/50 dark:bg-gray-900/50 border border-theme200 dark:border-theme700 text-theme700 dark:text-theme300 hover:bg-white/70 dark:hover:bg-gray-900/70 transition-all duration-200;
+}
+
+.frosted-glass {
+  @apply backdrop-blur-md bg-white/30 dark:bg-gray-800/30 border border-white/20 dark:border-gray-700/20 shadow-xl;
+}
+
+.gradient-glass {
+  @apply backdrop-blur-xl bg-gradient-to-br from-white/80 via-white/60 to-white/40 dark:from-gray-800/80 dark:via-gray-800/60 dark:to-gray-900/40 border border-white/30 dark:border-gray-700/30 shadow-2xl;
+}
+
+.neon-glow {
+  box-shadow: 0 0 20px rgba(76, 29, 149, 0.3), 0 0 40px rgba(76, 29, 149, 0.2),
+    0 0 60px rgba(76, 29, 149, 0.1);
+}
+
+.glass-hover {
+  @apply transition-all duration-300 hover:backdrop-blur-2xl hover:bg-white/80 dark:hover:bg-gray-800/80 hover:shadow-2xl hover:scale-105;
+}
+
+.print-preview {
+  @apply bg-white p-6 rounded-lg shadow-lg;
+  width: 5in;
+  height: 3in;
+  page-break-inside: avoid;
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.glass-border {
+  @apply border border-white/20 dark:border-gray-700/20;
+}
+
+.glass-shadow {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), 0 4px 16px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.dark .glass-shadow {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Animation for glass elements */
+@keyframes glassShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.glass-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: glassShimmer 3s infinite;
+}
+
+/* Smooth transitions for all glass elements */
+.glass-transition {
+  @apply transition-all duration-300 ease-in-out;
+}
+
+/* Theme-based glass colors */
+.theme-glass-primary {
+  @apply bg-theme600/20 dark:bg-theme400/20 backdrop-blur-xl border border-theme500/30 dark:border-theme300/30;
+}
+
+.theme-glass-secondary {
+  @apply bg-theme100/40 dark:bg-theme950/40 backdrop-blur-xl border border-theme300/30 dark:border-theme700/30;
+}
+
+/* QR Code styling */
+.qr-code-container {
+  @apply glass-card rounded-xl p-4 text-center space-y-3;
+}
+
+.qr-modal {
+  @apply fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50;
+}
+
+.qr-modal-content {
+  @apply glass-card rounded-2xl p-8 max-w-md w-full mx-4 transform transition-all duration-300 scale-100;
+}
+
+/* Print styles */
+@media print {
+  .print-preview {
+    @apply bg-white shadow-none border border-gray-300;
+    width: 5in !important;
+    height: 3in !important;
+  }
+
+  .glass-card {
+    @apply bg-white shadow-none border border-gray-300;
+  }
+}

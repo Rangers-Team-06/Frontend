@@ -7,3 +7,4 @@ export * from "./Breadcrumb";
 export * from "./Card";
 export * from "./Theme-Toggle";
 export * from "./Theme-Provider";
+export * from "./QRScanner";

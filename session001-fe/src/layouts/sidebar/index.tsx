@@ -7,26 +7,32 @@ import {
   FileText,
   Settings,
   LogOut,
+  Home,
+  QrCode,
+  Package,
 } from "lucide-react";
+import * as routes from "../../constants/routes";
 
 export const SideBar = () => {
   const location = useLocation();
   const pathname = location.pathname;
 
   const navItems = [
-    { icon: GitFork, label: "Complex Agents", href: "/complex-agents" },
-    { icon: Rocket, label: "Deployments", href: "#" },
-    { icon: BarChart2, label: "Analytics & Cost", href: "#" },
-    { icon: CheckSquare, label: "Compliance", href: "#" },
-    { icon: FileText, label: "Templates", href: "#" },
+    { icon: Home, label: "Dashboard", href: routes.DASHBOARD },
+    { icon: QrCode, label: "Tool Registration", href: routes.TOOL_REGISTRATION },
+    { icon: Package, label: "Tool Management", href: "#" },
+    { icon: BarChart2, label: "Analytics", href: "#" },
     { icon: Settings, label: "Settings", href: "#" },
   ];
 
   const isActive = (href: string) => {
-    if (href === "/complex-agents") {
-      return pathname === "/complex-agents";
-    }
     if (href === "#") return false;
+    if (href === routes.DASHBOARD) {
+      return pathname === "/";
+    }
+    if (href === routes.TOOL_REGISTRATION) {
+      return pathname === routes.TOOL_REGISTRATION;
+    }
     return pathname.startsWith(href);
   };
 

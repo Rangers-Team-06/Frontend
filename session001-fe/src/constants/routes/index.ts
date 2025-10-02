@@ -2,6 +2,10 @@ export const LOGIN = "/login";
 export const DASHBOARD = "/";
 export const DEFAULT = "/default";
 
+// Tool Management Routes
+export const TOOL_REGISTRATION = "/tool-registration";
+export const TOOL_PROFILE = "/tool-profile/:uid";
+
 //
 
 //

@@ -42,7 +42,7 @@ export const ClientRouter: React.FC = () => {
             return (
               <Route
                 path={route?.path}
-                index
+                index={route.path === routes.DASHBOARD}
                 key={key}
                 element={
                   isPermission ? (
@@ -56,6 +56,12 @@ export const ClientRouter: React.FC = () => {
               />
             );
           })}
+          <Route
+            path="/tool-profile/:uid"
+            element={
+              <Lazy page="ToolProfile" />
+            }
+          />
         </Route>
         <Route path="*" element={<Lazy page="NotFound" />} />
       </Routes>
